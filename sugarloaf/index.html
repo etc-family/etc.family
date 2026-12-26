@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0f2233" />
+    <title>Sugarloaf 3D Ski Map</title>
+    <script type="module" crossorigin src="./assets/index-CY8LI_Y8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7bFrSseq.css">
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="labels"></div>
+    <div id="loading">Loading terrain…</div>
+
+    <div id="topbar">
+      <div class="title">Sugarloaf <span>3D ski + sidecountry map</span></div>
+      <div class="btns">
+        <button id="btn-gps" type="button" title="Show my location">📍 Locate me</button>
+        <button id="btn-layers" type="button" title="Layers and legend">☰ Layers</button>
+      </div>
+    </div>
+
+    <div id="compass" title="Tap to face north"><div class="needle">N</div></div>
+
+    <aside id="panel" hidden>
+      <section>
+        <h3>View</h3>
+        <label><input type="checkbox" data-layer="labels" checked /> Trail names</label>
+        <label><input type="checkbox" data-layer="exag" /> Exaggerate relief (1.6×)</label>
+        <div class="views">
+          <button type="button" data-view="resort">Resort</button>
+          <button type="button" data-view="brackett">Brackett Basin</button>
+          <button type="button" data-view="burnt">Burnt Mtn</button>
+          <button type="button" data-view="top">Top down</button>
+        </div>
+      </section>
+      <section>
+        <h3>Lift-served</h3>
+        <label><input type="checkbox" data-layer="trails" checked /> Trails <span class="sw dot g"></span><span class="sw dot b"></span><span class="sw dot k"></span><span class="sw dot kk"></span></label>
+        <label><input type="checkbox" data-layer="lifts" checked /> Lifts <span class="sw line lift"></span></label>
+        <label><input type="checkbox" data-layer="pois" checked /> Lodges, food, peaks</label>
+      </section>
+      <section>
+        <h3>Backcountry / sidecountry</h3>
+        <label><input type="checkbox" data-layer="bcareas" checked /> Sidecountry areas <span class="sw area"></span></label>
+        <label><input type="checkbox" data-layer="glades" checked /> Named glades + Golden Road <span class="sw line glade"></span></label>
+        <label><input type="checkbox" data-layer="egress" checked /> Egress (exit) routes <span class="sw line egress"></span></label>
+        <label><input type="checkbox" data-layer="skilines" checked /> Unmarked lines (computed) <span class="sw line skiline"></span></label>
+        <label><input type="checkbox" data-layer="zones" checked /> Hike-in / hike-out zones + cut-back line <span class="sw sq za"></span><span class="sw sq zr"></span></label>
+        <label><input type="checkbox" data-layer="slope" /> Steep slopes / drops <span class="sw sq s30"></span><span class="sw sq s35"></span><span class="sw sq s40"></span><span class="sw sq s50"></span></label>
+        <label><input type="checkbox" data-layer="tracks" checked /> Logging roads, hiking trails <span class="sw line track"></span><span class="sw line hike"></span></label>
+        <label><input type="checkbox" data-layer="streams" checked /> Brooks + streams <span class="sw line stream"></span></label>
+      </section>
+      <section class="legend">
+        <h3>How to read it</h3>
+        <p><b>Ground colour</b> = tree density from 1&nbsp;m canopy-height data: white is open, pale green is gladed/sparse, dark green is dense trees.</p>
+        <p><b>No tint</b>: you can ski here from a lift without climbing and glide back to a lift-served trail or egress.</p>
+        <p><span class="sw sq za"></span> <b>Amber</b>: you can glide back out, but getting here from a lift needs a boot-pack or skin (Burnt Mountain, upper Golden Road).</p>
+        <p><span class="sw sq zr"></span> <b>Red</b>: below the cut-back. No downhill-only way back: you will boot-pack, skin, or walk out.</p>
+        <p><span class="sw line cut"></span> <b>Solid red line</b> = <b>cut-back line</b>. Start traversing back before you drop below it. Tap any spot (or use Locate me) to see which way to head; the cyan line shows the way out.</p>
+        <p class="src">Model: a route counts as "no climbing" if it keeps dropping at least 4% in the woods (packed trails and roads can rise up to 5% for skating) and assumes about 1.5&nbsp;m of snow filling small dips. It does not know about open brooks, blowdown or current snow.</p>
+        <p><span class="sw line skiline"></span> <b>Dashed magenta</b>: computed fall-line routes that favour thinner trees and avoid cliffs. Unverified, not cut trails.</p>
+        <p><span class="sw sq s30"></span>30°+ <span class="sw sq s35"></span>35°+ <span class="sw sq s40"></span>40°+ <span class="sw sq s50"></span>50°+ (cliff / drop).</p>
+        <p class="warn">Planning aid, not a navigation or avalanche tool. Sidecountry has unmarked cliffs, open brooks and fallen trees. Sugarloaf rules: groups of 3+, no entry after 3&nbsp;pm, obey closures. Ask Ski Patrol before going.</p>
+        <p class="src">Data: USGS 3DEP 1&nbsp;m lidar (2024), Meta/WRI 1&nbsp;m canopy height, © OpenStreetMap contributors (ODbL).</p>
+      </section>
+    </aside>
+
+    <div id="info" hidden>
+      <button id="info-close" type="button" aria-label="Close">×</button>
+      <div id="info-body"></div>
+    </div>
+
+  </body>
+</html>
